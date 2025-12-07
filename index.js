@@ -1,0 +1,47 @@
+class HashMap {
+  constructor() {
+    this.loadfactor = 0.75;
+    this.capacity = 16;
+    this.hashmap = [];
+  }
+  hash(key) {
+    let hashCode = 0;
+
+    const primeNumber = 31;
+    for (let i = 0; i < key.length; i++) {
+      hashCode = primeNumber * hashCode + key.charCodeAt(i);
+    }
+    hashCode = hashCode % this.capacity;
+    return hashCode;
+  }
+  set(key, value) {
+    let hashCode = this.hash(key);
+    let keyValue = { [key]: value };
+    if (this.hashmap[hashCode] == undefined) {
+      this.hashmap[hashCode] = [keyValue];
+    } else if (this.hashmap[hashCode] != undefined) {
+      for (let i = 0; i < this.hashmap[hashCode].length; i++) {
+        if (this.hashmap[hashCode][i] == keyValue) {
+          this.hashmap[hashCode][i] = keyValue;
+        } else this.hashmap[hashCode].push(keyValue);
+      }
+    }
+  }
+}
+
+const test = new HashMap(); // or HashMap() if using a factory
+
+test.set("apple", "red");
+test.set("banana", "yellow");
+test.set("carrot", "orange");
+test.set("dog", "brown");
+test.set("elephant", "gray");
+test.set("frog", "green");
+test.set("grape", "purple");
+test.set("hat", "black");
+test.set("ice cream", "white");
+test.set("jacket", "blue");
+test.set("kite", "pink");
+test.set("lion", "golden");
+
+console.log(test.hashmap);
