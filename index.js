@@ -16,15 +16,21 @@ class HashMap {
   }
   set(key, value) {
     let hashCode = this.hash(key);
-    let keyValue = { [key]: value };
+    let keyValue = [key, value];
+    let found = false;
     if (this.hashmap[hashCode] == undefined) {
       this.hashmap[hashCode] = [keyValue];
     } else if (this.hashmap[hashCode] != undefined) {
       for (let i = 0; i < this.hashmap[hashCode].length; i++) {
-        if (this.hashmap[hashCode][i] == keyValue) {
+        if (this.hashmap[hashCode][i][0] == key) {
           this.hashmap[hashCode][i] = keyValue;
-        } else this.hashmap[hashCode].push(keyValue);
+          found = true;
+        }
       }
+      if (found == false) {
+        this.hashmap[hashCode].push(keyValue);
+      }
+      found = false;
     }
   }
 }
