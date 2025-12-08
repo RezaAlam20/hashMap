@@ -33,6 +33,31 @@ class HashMap {
       found = false;
     }
   }
+  get(key) {
+    let hashCode = this.hash(key);
+    if (this.hashmap[hashCode] == undefined) {
+      return null;
+    }
+    let bucket = this.hashmap[hashCode];
+    if (bucket.length == 1) {
+      return bucket[0];
+    } else {
+      for (let i = 0; i < bucket.length; i++) {
+        if (bucket[i][0] == key) {
+          return bucket[i];
+        }
+      }
+      return null;
+    }
+  }
+  has(key) {
+    let item = this.get(key);
+    if (item) {
+      return true;
+    } else {
+      return false;
+    }
+  }
 }
 
 const test = new HashMap(); // or HashMap() if using a factory
@@ -50,4 +75,4 @@ test.set("jacket", "blue");
 test.set("kite", "pink");
 test.set("lion", "golden");
 
-console.log(test.hashmap);
+console.log(test.has("gorilla"));
