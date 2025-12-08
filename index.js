@@ -4,37 +4,38 @@ class HashMap {
     this.capacity = 16;
     this.hashmap = [];
   }
-  hash(key) {
+  hash(key, cap = this.capacity) {
     let hashCode = 0;
 
     const primeNumber = 31;
     for (let i = 0; i < key.length; i++) {
       hashCode = primeNumber * hashCode + key.charCodeAt(i);
     }
-    hashCode = hashCode % this.capacity;
+    hashCode = hashCode % cap;
     return hashCode;
   }
-  set(key, value) {
-    let hashCode = this.hash(key);
+  set(key, value, arr = this.hashmap, cap = this.capacity) {
+    let hashCode = this.hash(key, cap);
     let keyValue = [key, value];
     let found = false;
-    if (this.hashmap[hashCode] == undefined) {
-      this.hashmap[hashCode] = [keyValue];
-    } else if (this.hashmap[hashCode] != undefined) {
-      for (let i = 0; i < this.hashmap[hashCode].length; i++) {
-        if (this.hashmap[hashCode][i][0] == key) {
-          this.hashmap[hashCode][i] = keyValue;
+    if (arr[hashCode] == undefined) {
+      arr[hashCode] = [keyValue];
+    } else if (arr[hashCode] != undefined) {
+      for (let i = 0; i < arr[hashCode].length; i++) {
+        if (arr[hashCode][i][0] == key) {
+          arr[hashCode][i] = keyValue;
           found = true;
         }
       }
       if (found == false) {
-        this.hashmap[hashCode].push(keyValue);
+        arr[hashCode].push(keyValue);
       }
       found = false;
     }
+    this.increaseCap();
   }
   get(key) {
-    let hashCode = this.hash(key);
+    let hashCode = this.hash(key, this.capacity);
     if (this.hashmap[hashCode] == undefined) {
       return null;
     }
@@ -59,7 +60,7 @@ class HashMap {
     }
   }
   remove(key) {
-    let hashCode = this.hash(key);
+    let hashCode = this.hash(key, this.capacity);
     let removed = false;
     if (this.hashmap[hashCode] == undefined) {
       return false;
@@ -125,6 +126,27 @@ class HashMap {
     }
     return arr;
   }
+  increaseCap() {
+    let maxLoad = this.capacity * this.loadfactor;
+    let mapLength = this.length();
+
+    if (mapLength > maxLoad) {
+      this.reHash();
+    }
+  }
+  reHash() {
+    let oldArr = this.entries();
+
+    let newArr = [];
+    this.capacity = this.capacity * 2;
+    for (let i = 0; i < oldArr.length; i++) {
+      let key = oldArr[i][0];
+      let value = oldArr[i][1];
+
+      this.set(key, value, newArr, this.capacity);
+    }
+    this.hashmap = newArr;
+  }
 }
 
 const test = new HashMap(); // or HashMap() if using a factory
@@ -141,5 +163,6 @@ test.set("ice cream", "white");
 test.set("jacket", "blue");
 test.set("kite", "pink");
 test.set("lion", "golden");
+test.set("bear", "coal");
 
-console.log(test.entries());
+console.log(test.hashmap);
