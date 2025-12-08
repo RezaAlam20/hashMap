@@ -74,6 +74,57 @@ class HashMap {
     }
     return removed;
   }
+  length() {
+    let count = 0;
+    for (let i = 0; i < this.hashmap.length; i++) {
+      if (this.hashmap[i] == undefined) {
+        continue;
+      }
+      for (let j = 0; j < this.hashmap[i].length; j++) {
+        count++;
+      }
+    }
+    return count;
+  }
+  clear() {
+    this.hashmap = [];
+  }
+  keys() {
+    let arr = [];
+    for (let i = 0; i < this.hashmap.length; i++) {
+      if (this.hashmap[i] == undefined) {
+        continue;
+      }
+      for (let j = 0; j < this.hashmap[i].length; j++) {
+        arr.push(this.hashmap[i][j][0]);
+      }
+    }
+    return arr;
+  }
+  values() {
+    let arr = [];
+    for (let i = 0; i < this.hashmap.length; i++) {
+      if (this.hashmap[i] == undefined) {
+        continue;
+      }
+      for (let j = 0; j < this.hashmap[i].length; j++) {
+        arr.push(this.hashmap[i][j][1]);
+      }
+    }
+    return arr;
+  }
+  entries() {
+    let arr = [];
+    for (let i = 0; i < this.hashmap.length; i++) {
+      if (this.hashmap[i] == undefined) {
+        continue;
+      }
+      for (let j = 0; j < this.hashmap[i].length; j++) {
+        arr.push(this.hashmap[i][j]);
+      }
+    }
+    return arr;
+  }
 }
 
 const test = new HashMap(); // or HashMap() if using a factory
@@ -90,3 +141,5 @@ test.set("ice cream", "white");
 test.set("jacket", "blue");
 test.set("kite", "pink");
 test.set("lion", "golden");
+
+console.log(test.entries());
