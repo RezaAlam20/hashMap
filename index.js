@@ -164,5 +164,3 @@ test.set("jacket", "blue");
 test.set("kite", "pink");
 test.set("lion", "golden");
 test.set("bear", "coal");
-
-console.log(test.hashmap);
