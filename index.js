@@ -58,6 +58,22 @@ class HashMap {
       return false;
     }
   }
+  remove(key) {
+    let hashCode = this.hash(key);
+    let removed = false;
+    if (this.hashmap[hashCode] == undefined) {
+      return false;
+    }
+
+    for (let i = 0; i < this.hashmap[hashCode].length; i++) {
+      if (this.hashmap[hashCode][i][0] == key) {
+        this.hashmap[hashCode].pop(this.hashmap[i]);
+        removed = true;
+        return removed;
+      }
+    }
+    return removed;
+  }
 }
 
 const test = new HashMap(); // or HashMap() if using a factory
@@ -74,5 +90,3 @@ test.set("ice cream", "white");
 test.set("jacket", "blue");
 test.set("kite", "pink");
 test.set("lion", "golden");
-
-console.log(test.has("gorilla"));
